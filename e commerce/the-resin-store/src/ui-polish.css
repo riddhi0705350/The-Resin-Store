@@ -1,0 +1,36 @@
+/* The Resin Store - Global UI Polish */
+:root {
+  --resin-bg: #fffaf7;
+  --resin-surface: #ffffff;
+  --resin-primary: #704747;
+  --resin-primary-dark: #593636;
+  --resin-muted: #735f5f;
+  --resin-border: #eadbd6;
+  --resin-soft: #f8ebe7;
+  --resin-shadow: 0 12px 35px rgba(76, 45, 45, .09);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--resin-bg); color: #3b2929; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+button:hover { transform: translateY(-1px); }
+input, select, textarea { border-radius: 10px; border: 1px solid var(--resin-border); background: #fff; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #b98f84; box-shadow: 0 0 0 3px rgba(185,143,132,.14); }
+img { max-width: 100%; }
+@media (max-width: 768px) {
+  .hero { min-height: 78vh; padding: 32px 20px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 58px); }
+  .hero p { font-size: 17px; }
+  .products, .why-us, .reviews, .social-section { padding-top: 65px; padding-bottom: 65px; }
+  .shop-header { padding: 65px 18px 45px; }
+  .shop-header h1 { font-size: clamp(36px, 10vw, 52px); }
+}
+@media (max-width: 480px) {
+  .product-grid { gap: 16px; }
+  .product-image { height: 245px; }
+  .product-info { padding: 15px; }
+  .product-bottom { gap: 8px; align-items: flex-end; }
+  .product-bottom span { font-size: 18px; }
+  .add-cart { padding: 9px 12px; font-size: 13px; }
+}

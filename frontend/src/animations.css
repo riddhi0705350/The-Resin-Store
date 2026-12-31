@@ -1,0 +1,309 @@
+/* ===== THE RESIN STORE — SMOOTH 60FPS GLOBAL ANIMATIONS ===== */
+/* Uses GPU-composited transform & opacity only to avoid lag */
+
+@keyframes trsPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trsPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes trsFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes trsFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes trsTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes trsPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes trsSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes trsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Route & helper classes */
+.trs-page-enter {
+  animation: trsPageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trs-fade-up {
+  animation: trsFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trs-pop-in {
+  animation: trsPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Performance-friendly navbar (replaces heavy blur repaints on scroll) */
+.navbar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 250, 247, 0.98) !important;
+}
+
+/* Hero animations */
+.home-hero-content {
+  animation: trsFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-main-card {
+  animation: trsFloatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-floating-one {
+  animation: trsFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-floating-two {
+  animation: trsFloat 4.8s ease-in-out 0.6s infinite;
+  will-change: transform;
+}
+
+.hero-sparkle {
+  animation: trsTwinkle 2.8s ease-in-out infinite;
+}
+
+.home-sparkle-two {
+  animation-delay: 0.7s;
+}
+
+.home-sparkle-three {
+  animation-delay: 1.4s;
+}
+
+.return-circle {
+  animation: trsFloat 4.6s ease-in-out infinite;
+}
+
+.return-circle.circle-two {
+  animation-delay: 0.8s;
+}
+
+.return-circle.circle-three {
+  animation-delay: 1.5s;
+}
+
+.custom-art-card {
+  animation: trsFloatSlow 5s ease-in-out infinite;
+}
+
+.custom-art-card.art-card-two {
+  animation-delay: 0.9s;
+}
+
+.custom-art-card.art-card-three {
+  animation-delay: 1.7s;
+}
+
+/* Card entrance & smooth hover micro-interactions */
+.home-category-card,
+.home-product-card,
+.home-why-card,
+.home-review-card,
+.shop-card,
+.wishlist-card,
+.order-card,
+.rgb-result-card,
+.related-card {
+  animation: trsFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease !important;
+}
+
+.home-category-card:nth-child(2),
+.home-product-card:nth-child(2),
+.shop-card:nth-child(2),
+.home-why-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.home-category-card:nth-child(3),
+.home-product-card:nth-child(3),
+.shop-card:nth-child(3),
+.home-why-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.home-category-card:nth-child(4),
+.home-product-card:nth-child(4),
+.shop-card:nth-child(4),
+.home-why-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.home-category-card:nth-child(5),
+.shop-card:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.home-category-card:nth-child(6),
+.shop-card:nth-child(6) {
+  animation-delay: 0.25s;
+}
+
+/* Smooth image zoom on card hover */
+.home-product-image img,
+.shop-image img,
+.wishlist-image img,
+.rgb-result-image img,
+.related-card img {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-product-card:hover .home-product-image img,
+.shop-card:hover .shop-image img,
+.wishlist-card:hover .wishlist-image img,
+.rgb-result-card:hover .rgb-result-image img,
+.related-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Category arrow nudge */
+.home-category-arrow {
+  transition: transform 0.22s ease;
+}
+
+.home-category-card:hover .home-category-arrow {
+  transform: translateX(6px);
+}
+
+/* Overlays & Drawers */
+.menu-overlay,
+.search-overlay,
+.success-popup-overlay {
+  animation: trsFadeIn 0.2s ease both;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.side-menu {
+  animation: trsSlideInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.search-popup,
+.success-popup {
+  animation: trsPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle pulse on floating AI button dot and counters */
+.ai-fab-dot,
+.cart-count,
+.wishlist-count {
+  animation: trsPulseSoft 2.4s ease-in-out infinite;
+}
+
+.ai-fab {
+  animation: trsFloat 4.8s ease-in-out infinite;
+}
+
+.ai-fab:hover {
+  animation: none;
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Nav link animated underline */
+.nav-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  border-radius: 999px;
+  background: #8f5963;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
